@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mental Wellness Journal</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- corner quotes -->
+  <div class="quote tl">“You matter 💛”</div>
+  <div class="quote tr">“Keep shining ✨”</div>
+  <div class="quote bl">“Breathe in 🌸”</div>
+  <div class="quote br">“Stay strong 💪”</div>
+
+  <main id="app" class="app">
+
+    <!-- AUTH -->
+    <section id="auth" class="screen show-screen auth-screen">
+      <div class="auth-wrap">
+        <div class="auth-left">
+          <h1 class="brand">MENTAL <span>WELLNESS</span> JOURNAL</h1>
+          <p class="big-sub">your safe space — write. reflect. breathe.</p>
+        </div>
+
+        <div class="auth-card">
+          <input id="username" placeholder="Username" autocomplete="off" />
+          <input id="password" type="password" placeholder="Password" />
+          <div id="auth-error" class="error"></div>
+
+          <div class="row">
+            <button id="loginBtn" class="btn primary">Login</button>
+            <button id="signupBtn" class="btn ghost">Sign up</button>
+          </div>
+
+          <p class="tiny">Click Sign up to create. If password wrong you'll see "Incorrect password".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL (lined notepage feel) -->
+    <section id="journal" class="screen">
+      <div class="topbar">
+        <div>Welcome, <span id="userLabel"></span></div>
+        <div class="top-actions">
+          <button id="toGames" class="btn ghost">Games</button>
+          <button id="toStories" class="btn ghost">Stories</button>
+          <button id="toGraph" class="btn">Graphs</button>
+          <button id="logout" class="btn ghost">Logout</button>
+        </div>
+      </div>
+
+      <div class="journal-card">
+        <h2 class="title">How was your day?</h2>
+
+        <div class="row wide">
+          <label class="field-inline">
+            <small>Date</small>
+            <input id="entryDate" type="date" />
+          </label>
+          <label class="field-inline">
+            <small>Day</small>
+            <input id="entryDay" type="text" placeholder="e.g. Monday" />
+          </label>
+        </div>
+
+        <div class="notebook">
+          <textarea id="entryText" placeholder="Write your thoughts, feelings, weird moments... let it out."></textarea>
+        </div>
+
+        <div class="row">
+          <button id="analyzeBtn" class="btn">Analyze Mood</button>
+          <button id="saveBtn" class="btn primary">Save Entry</button>
+          <button id="exportBtn" class="btn ghost">Export JSON</button>
+        </div>
+
+        <div id="moodHint" class="muted small" style="margin-top:10px">Tip: be honest — longer entries give better mood detection.</div>
+      </div>
+    </section>
+
+    <!-- MOOD RESULT (after save/analyze) -->
+    <section id="moodScreen" class="screen">
+      <div class="mood-card">
+        <div id="emojiBig" class="emoji-big">🙂</div>
+        <h2 id="moodTitle">Mood Detected: Neutral</h2>
+        <p id="moodQuote" class="muted">A small comforting line will appear here.</p>
+
+        <div class="row">
+          <button id="shareBtn" class="btn">Share</button>
+          <button id="talkFamily" class="btn">Talk to Family</button>
+          <button id="talkFriend" class="btn">Message a Friend</button>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <button id="therapistBtn" class="btn primary">Find Therapist / Resources</button>
+          <button id="backToJournal" class="btn ghost">Back to Journal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPHS -->
+    <section id="graph" class="screen">
+      <div class="graph-card">
+        <h2 class="title">Mood Trends</h2>
+        <canvas id="moodChart" height="120"></canvas>
+        <div id="legend" class="legend"></div>
+        <div class="row" style="margin-top:12px">
+          <button id="backFromGraph" class="btn">Back</button>
+          <button id="downloadSummary" class="btn primary">Download Summary</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="screen">
+      <div class="game-card">
+        <h2 class="title">Mini Relax Games</h2>
+        <div class="games-grid">
+          <div class="game" id="xoGame">
+            <h3>X O</h3>
+            <div id="xoBoard" class="xo-board"></div>
+            <button id="resetXO" class="btn ghost">Reset</button>
+          </div>
+          <div class="game" id="missingLetter">
+            <h3>Missing Letter</h3>
+            <div id="missingArea"></div>
+            <button id="nextMissing" class="btn">Next</button>
+          </div>
+          <div class="game" id="mindRelax">
+            <h3>Breathe (4-4)</h3>
+            <div id="breathAnim">Inhale</div>
+            <button id="startBreath" class="btn">Start</button>
+          </div>
+        </div>
+
+        <div class="row"><button id="backFromGames" class="btn">Back</button></div>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section id="stories" class="screen">
+      <div class="story-card">
+        <h2 class="title">Funny Short Stories</h2>
+        <div id="storyArea" class="story-area"></div>
+        <div class="row">
+          <button id="nextStory" class="btn">Next Story</button>
+          <button id="backFromStories" class="btn">Back</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
